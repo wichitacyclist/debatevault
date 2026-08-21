@@ -71,10 +71,10 @@ export default async function DebatePage({ params }: Props) {
             <DebatePlayer
               youtubeId={debate.youtubeId}
               title={`${debate.title} — ${candidatesLabel(debate)}`}
+              year={debate.electionYear}
+              chyronTitle={candidatesLabel(debate)}
+              chyronMeta={`${formatDebateDate(debate.date)} · ${debate.source}`}
             />
-            <p className="mt-3 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-mist/70">
-              Source · {debate.source}
-            </p>
           </div>
 
           <aside className="lg:pt-1">
