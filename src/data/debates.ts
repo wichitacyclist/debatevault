@@ -1,8 +1,14 @@
+import { filmRoomDebates } from "@/data/film-room-debates";
 import { governorDebates } from "@/data/governor-debates";
 import { senateDebates } from "@/data/senate-debates";
-import type { Debate, DebateCategory } from "@/data/types";
+import type { ClipType, Debate, DebateCategory } from "@/data/types";
 
-export type { Debate, DebateCategory, DebateKind } from "@/data/types";
+export type {
+  ClipType,
+  Debate,
+  DebateCategory,
+  DebateKind,
+} from "@/data/types";
 
 export const debates: Debate[] = [
   {
@@ -435,9 +441,10 @@ export const allDebates: Debate[] = [
   ...debates,
   ...senateDebates,
   ...governorDebates,
+  ...filmRoomDebates,
 ].sort((a, b) => b.date.localeCompare(a.date));
 
-export { senateDebates, governorDebates };
+export { senateDebates, governorDebates, filmRoomDebates };
 
 export function yearsFor(list: Debate[]): number[] {
   return Array.from(new Set(list.map((d) => d.electionYear))).sort(
@@ -466,21 +473,44 @@ export function getFeaturedDebates(
 }
 
 export function getRelatedDebates(debate: Debate, limit = 3): Debate[] {
-  return allDebates
-    .filter((d) => d.id !== debate.id && d.category === debate.category)
-    .filter(
-      (d) =>
-        (debate.stateCode && d.stateCode === debate.stateCode) ||
+  const sameCategory = allDebates.filter(
+    (d) => d.id !== debate.id && d.category === debate.category,
+  );
+  const related = sameCategory.filter((d) => {
+    if (debate.category === "film-room") {
+      return (
+        d.clipType === debate.clipType ||
         d.electionYear === debate.electionYear ||
-        d.candidates.some((c) => debate.candidates.includes(c)),
-    )
-    .slice(0, limit);
+        d.candidates.some((c) => debate.candidates.includes(c))
+      );
+    }
+    return (
+      (debate.stateCode && d.stateCode === debate.stateCode) ||
+      d.electionYear === debate.electionYear ||
+      d.candidates.some((c) => debate.candidates.includes(c))
+    );
+  });
+  return (related.length > 0 ? related : sameCategory).slice(0, limit);
 }
 
 export function statesFor(list: Debate[]): string[] {
   return Array.from(
     new Set(list.map((d) => d.stateCode).filter(Boolean) as string[]),
   ).sort();
+}
+
+export function clipTypesFor(list: Debate[]): ClipType[] {
+  const order: ClipType[] = ["clip", "highlight", "analysis"];
+  const present = new Set(
+    list.map((d) => d.clipType).filter(Boolean) as ClipType[],
+  );
+  return order.filter((t) => present.has(t));
+}
+
+export function clipTypeLabel(type: ClipType): string {
+  if (type === "clip") return "Clip";
+  if (type === "highlight") return "Highlight";
+  return "Analysis";
 }
 
 export function formatDebateDate(iso: string): string {

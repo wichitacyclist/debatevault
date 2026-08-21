@@ -1,6 +1,7 @@
 import Link from "next/link";
 import {
   candidatesLabel,
+  clipTypeLabel,
   formatDebateDate,
   type Debate,
 } from "@/data/debates";
@@ -14,6 +15,7 @@ export function DebateRow({
 }) {
   const isStateRace =
     debate.category === "senate" || debate.category === "governor";
+  const isFilmRoom = debate.category === "film-room";
 
   return (
     <Link
@@ -22,7 +24,15 @@ export function DebateRow({
       style={{ animationDelay: `${Math.min(index, 12) * 40}ms` }}
     >
       <div className="w-14 shrink-0 font-mono text-xs tabular-nums text-mist sm:w-20">
-        {isStateRace ? (
+        {isFilmRoom && debate.clipType ? (
+          <span className="text-filament">
+            {debate.clipType === "analysis"
+              ? "ANL"
+              : debate.clipType === "highlight"
+                ? "HL"
+                : "CLIP"}
+          </span>
+        ) : isStateRace ? (
           <span className="text-filament">{debate.stateCode}</span>
         ) : (
           debate.electionYear
@@ -35,22 +45,42 @@ export function DebateRow({
           </h3>
           {debate.featured && (
             <span className="text-[0.65rem] uppercase tracking-[0.2em] text-filament">
-              {isStateRace ? "Watch" : "Landmark"}
+              {isFilmRoom
+                ? "Essential"
+                : isStateRace
+                  ? "Watch"
+                  : "Landmark"}
             </span>
           )}
-          {isStateRace && (
+          {(isStateRace || isFilmRoom) && (
             <span className="font-mono text-[0.65rem] tabular-nums tracking-[0.12em] text-mist">
               {debate.electionYear}
             </span>
           )}
         </div>
         <p className="mt-1 truncate text-sm text-mist">
-          {candidatesLabel(debate)}
-          <span className="mx-2 text-white/20">·</span>
-          {formatDebateDate(debate.date)}
+          {isFilmRoom && debate.clipType
+            ? clipTypeLabel(debate.clipType)
+            : candidatesLabel(debate)}
+          {isFilmRoom && (
+            <>
+              <span className="mx-2 text-white/20">·</span>
+              {candidatesLabel(debate)}
+            </>
+          )}
+          {!isFilmRoom && (
+            <>
+              <span className="mx-2 text-white/20">·</span>
+              {formatDebateDate(debate.date)}
+            </>
+          )}
           <span className="mx-2 hidden text-white/20 sm:inline">·</span>
           <span className="hidden sm:inline">
-            {isStateRace ? debate.state : debate.location}
+            {isFilmRoom
+              ? debate.source
+              : isStateRace
+                ? debate.state
+                : debate.location}
           </span>
         </p>
       </div>
@@ -99,9 +129,10 @@ export function FeaturedStrip({
           <div className="relative flex h-full flex-col justify-between">
             <div>
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-filament">
-                {debate.category === "senate"
-                  ? `${debate.stateCode} · ${debate.electionYear} · ${badge}`
-                  : debate.category === "governor"
+                {debate.category === "film-room" && debate.clipType
+                  ? `${clipTypeLabel(debate.clipType)} · ${debate.electionYear} · ${badge}`
+                  : debate.category === "senate" ||
+                      debate.category === "governor"
                     ? `${debate.stateCode} · ${debate.electionYear} · ${badge}`
                     : `${debate.electionYear} · ${badge}`}
               </p>

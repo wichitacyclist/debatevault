@@ -24,6 +24,12 @@ const tabs: { id: DebateCategory; label: string; blurb: string; href: string }[]
       blurb: "Landmark bookmarks",
       href: "/vault/presidential",
     },
+    {
+      id: "film-room",
+      label: "Film Room",
+      blurb: "Clips & analysis",
+      href: "/vault/film-room",
+    },
   ];
 
 export function CategoryTabs({ active }: { active: DebateCategory }) {
@@ -44,13 +50,11 @@ export function CategoryTabs({ active }: { active: DebateCategory }) {
             type="button"
             aria-selected={selected}
             onClick={() => router.push(tab.href)}
-            className={`group relative px-1 pb-3 pr-6 text-left transition-colors ${
+            className={`group relative px-1 pb-3 pr-5 text-left transition-colors sm:pr-6 ${
               selected ? "text-paper" : "text-mist hover:text-paper"
             }`}
           >
-            <span className="font-display text-2xl sm:text-3xl">
-              {tab.label}
-            </span>
+            <span className="font-display text-xl sm:text-3xl">{tab.label}</span>
             <span className="mt-1 block font-mono text-[0.65rem] uppercase tracking-[0.18em] opacity-70">
               {tab.blurb}
             </span>

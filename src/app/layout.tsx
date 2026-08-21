@@ -29,11 +29,11 @@ export const metadata: Metadata = {
     template: "%s · DebateVault",
   },
   description:
-    "A beautiful vault of United States presidential, Senate, and governor debates, hosted live in your browser for instant viewing.",
+    "A beautiful vault of United States presidential, Senate, and governor debates — plus a film room of clips, highlights, and analysis.",
   openGraph: {
     title: "DebateVault",
     description:
-      "Watch landmark presidential debates, Senate midterms, and governor races instantly in your browser.",
+      "Watch landmark debates, rolling races, and Film Room cuts instantly in your browser.",
     type: "website",
   },
 };

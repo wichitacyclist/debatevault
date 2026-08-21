@@ -33,11 +33,19 @@ export function SiteHeader() {
           </Link>
           <Link
             href="/vault/governors"
-            className={`transition-colors hover:text-paper ${
+            className={`hidden transition-colors hover:text-paper sm:inline ${
               pathname.startsWith("/vault/governors") ? "text-filament" : ""
             }`}
           >
             Governors
+          </Link>
+          <Link
+            href="/vault/film-room"
+            className={`transition-colors hover:text-paper ${
+              pathname.startsWith("/vault/film-room") ? "text-filament" : ""
+            }`}
+          >
+            Film Room
           </Link>
           <Link
             href="/vault/presidential"
@@ -66,9 +74,8 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-xl text-paper">DebateVault</p>
           <p className="mt-1 max-w-md text-sm leading-relaxed text-mist">
-            Senate and governor races on a rolling calendar, presidential
-            landmarks on the bookmark shelf — streamed instantly from public
-            archival sources.
+            Full debates, rolling races, and a film room of clips and analysis —
+            streamed instantly from public archival sources.
           </p>
         </div>
         <p className="text-xs uppercase tracking-[0.16em] text-mist/70">

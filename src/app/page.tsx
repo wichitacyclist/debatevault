@@ -12,8 +12,8 @@ export default function HomePage() {
             Debate<span className="text-filament">Vault</span>
           </h1>
           <p className="hero-enter-delay mt-6 max-w-lg text-base leading-relaxed text-mist sm:text-lg">
-            Presidential landmarks, Senate midterms, and governor races —
-            streamed instantly on stage in your browser.
+            Presidential landmarks, rolling races, and a film room of clips and
+            analysis — streamed instantly in your browser.
           </p>
           <div className="hero-enter-delay-2 mt-10 flex flex-wrap items-center gap-4">
             <Link
@@ -33,6 +33,12 @@ export default function HomePage() {
               className="rounded-sm border border-white/20 px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:border-filament hover:text-filament"
             >
               Governors
+            </Link>
+            <Link
+              href="/vault/film-room"
+              className="rounded-sm border border-white/20 px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:border-filament hover:text-filament"
+            >
+              Film Room
             </Link>
           </div>
         </div>

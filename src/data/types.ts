@@ -1,10 +1,19 @@
-export type DebateCategory = "presidential" | "senate" | "governor";
+export type DebateCategory =
+  | "presidential"
+  | "senate"
+  | "governor"
+  | "film-room";
 
 export type DebateKind =
   | "presidential"
   | "vice-presidential"
   | "senate"
-  | "governor";
+  | "governor"
+  | "clip"
+  | "highlight"
+  | "analysis";
+
+export type ClipType = "clip" | "highlight" | "analysis";
 
 export type Debate = {
   id: string;
@@ -14,6 +23,8 @@ export type Debate = {
   date: string;
   category: DebateCategory;
   kind: DebateKind;
+  /** clip / highlight / analysis — Film Room only */
+  clipType?: ClipType;
   /** Full state name for Senate / governor races */
   state?: string;
   stateCode?: string;

@@ -44,13 +44,17 @@ export default async function DebatePage({ params }: Props) {
       ? "/vault/senate"
       : debate.category === "governor"
         ? "/vault/governors"
-        : "/vault/presidential";
+        : debate.category === "film-room"
+          ? "/vault/film-room"
+          : "/vault/presidential";
   const backLabel =
     debate.category === "senate"
       ? "Back to Senate"
       : debate.category === "governor"
         ? "Back to Governors"
-        : "Back to Presidential";
+        : debate.category === "film-room"
+          ? "Back to Film Room"
+          : "Back to Presidential";
 
   return (
     <main className="flex-1 px-5 pb-20 pt-24 sm:px-8">
@@ -79,7 +83,9 @@ export default async function DebatePage({ params }: Props) {
                 ? `${debate.stateCode} · ${debate.electionYear} · Senate`
                 : debate.category === "governor"
                   ? `${debate.stateCode} · ${debate.electionYear} · Governor`
-                  : `${debate.electionYear} · ${debate.kind.replace("-", " ")}`}
+                  : debate.category === "film-room" && debate.clipType
+                    ? `${debate.clipType} · ${debate.electionYear} · Film Room`
+                    : `${debate.electionYear} · ${debate.kind.replace("-", " ")}`}
             </p>
             <h1 className="mt-3 font-display text-4xl leading-[1.05] text-paper sm:text-5xl">
               {debate.title}
