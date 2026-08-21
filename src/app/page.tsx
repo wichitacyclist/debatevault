@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { StageHero } from "@/components/StageHero";
+
+export default function HomePage() {
+  return (
+    <main className="relative flex flex-1 flex-col">
+      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-20 pt-28 sm:px-8 sm:pb-24">
+        <StageHero />
+
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <h1 className="hero-enter max-w-4xl font-display text-[clamp(3.4rem,13vw,8rem)] leading-[0.88] tracking-[-0.02em] text-paper">
+            Debate<span className="text-filament">Vault</span>
+          </h1>
+          <p className="hero-enter-delay mt-6 max-w-lg text-base leading-relaxed text-mist sm:text-lg">
+            Presidential landmarks, Senate midterms, and governor races —
+            streamed instantly on stage in your browser.
+          </p>
+          <div className="hero-enter-delay-2 mt-10 flex flex-wrap items-center gap-4">
+            <Link
+              href="/vault/senate"
+              className="rounded-sm bg-filament px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-filament-bright"
+            >
+              Senate races
+            </Link>
+            <Link
+              href="/vault/governors"
+              className="rounded-sm border border-white/20 px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:border-filament hover:text-filament"
+            >
+              Governors
+            </Link>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

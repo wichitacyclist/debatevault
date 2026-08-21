@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #07090d;
+  --ink-deep: #04050a;
+  --ink-panel: #0e1219;
+  --ink-elevated: #141a24;
+  --paper: #f3efe6;
+  --mist: #9aa3b5;
+  --filament: #d4a574;
+  --filament-bright: #e8c49a;
+  --studio: #6b8cae;
+  --background: var(--ink);
+  --foreground: var(--paper);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-ink-panel: var(--ink-panel);
+  --color-ink-elevated: var(--ink-elevated);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-filament: var(--filament);
+  --color-filament-bright: var(--filament-bright);
+  --color-studio: var(--studio);
+  --font-sans: var(--font-sora);
+  --font-display: var(--font-instrument);
+  --font-mono: var(--font-ibm-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-sora), system-ui, sans-serif;
+  min-height: 100%;
+}
+
+.font-display {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--filament) 55%, transparent);
+  color: var(--ink);
+}
+
+.stage-glow {
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 35%, rgba(212, 165, 116, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 20% 20%, rgba(107, 140, 174, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 35% at 80% 25%, rgba(107, 140, 174, 0.1), transparent 50%);
+  animation: stage-breathe 8s ease-in-out infinite;
+}
+
+.spotlight {
+  position: absolute;
+  width: 42vw;
+  height: 70vh;
+  top: -8%;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 239, 230, 0.12) 0%,
+    rgba(212, 165, 116, 0.05) 35%,
+    transparent 70%
+  );
+  filter: blur(18px);
+  transform-origin: top center;
+  animation: beam-sway 10s ease-in-out infinite;
+}
+
+.spotlight-left {
+  left: 8%;
+  transform: rotate(-14deg);
+  animation-delay: 0s;
+}
+
+.spotlight-right {
+  right: 8%;
+  left: auto;
+  transform: rotate(14deg);
+  animation-delay: -3s;
+}
+
+.spotlight-center {
+  left: 50%;
+  width: 28vw;
+  transform: translateX(-50%) rotate(0deg);
+  opacity: 0.7;
+  animation-delay: -6s;
+}
+
+.film-grain {
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.45s steps(2) infinite;
+}
+
+.hero-enter {
+  animation: rise-in 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-enter-delay {
+  animation: rise-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both;
+}
+
+.hero-enter-delay-2 {
+  animation: rise-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+
+.debate-row {
+  animation: rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.theater {
+  animation: theater-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes theater-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes stage-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes beam-sway {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-1%, 1%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-glow,
+  .spotlight,
+  .film-grain,
+  .hero-enter,
+  .hero-enter-delay,
+  .hero-enter-delay-2,
+  .debate-row,
+  .theater {
+    animation: none !important;
+  }
+}
