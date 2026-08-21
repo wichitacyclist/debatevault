@@ -17,8 +17,14 @@ export default function HomePage() {
           </p>
           <div className="hero-enter-delay-2 mt-10 flex flex-wrap items-center gap-4">
             <Link
-              href="/vault/senate"
+              href="/vault/presidential"
               className="rounded-sm bg-filament px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:bg-filament-bright"
+            >
+              Presidential
+            </Link>
+            <Link
+              href="/vault/senate"
+              className="rounded-sm border border-white/20 px-6 py-3.5 text-sm font-medium uppercase tracking-[0.16em] text-paper transition-colors hover:border-filament hover:text-filament"
             >
               Senate races
             </Link>
