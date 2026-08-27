@@ -4,16 +4,16 @@ import { StageHero } from "@/components/StageHero";
 export default function HomePage() {
   return (
     <main className="relative flex flex-1 flex-col">
-      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-20 pt-28 sm:px-8 sm:pb-24">
+      <section className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden px-5 pb-16 pt-28 sm:px-8 sm:pb-20">
         <StageHero />
 
         <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <h1 className="hero-enter max-w-4xl font-display text-[clamp(3.4rem,13vw,8rem)] leading-[0.88] tracking-[-0.02em] text-paper">
+          <h1 className="hero-enter max-w-4xl font-display text-[clamp(3.6rem,14vw,8.5rem)] leading-[0.86] tracking-[-0.02em] text-paper drop-shadow-[0_8px_40px_rgba(0,0,0,0.65)]">
             Debate<span className="text-filament">Vault</span>
           </h1>
-          <p className="hero-enter-delay mt-6 max-w-lg text-base leading-relaxed text-mist sm:text-lg">
-            Presidential landmarks, rolling races, and a film room of clips and
-            analysis — streamed instantly in your browser.
+          <p className="hero-enter-delay mt-6 max-w-md text-base leading-relaxed text-paper/80 sm:text-lg">
+            Presidential landmarks, rolling races, and a film room of clips —
+            streamed instantly in your browser.
           </p>
           <div className="hero-enter-delay-2 mt-10 flex flex-wrap items-center gap-4">
             <Link
